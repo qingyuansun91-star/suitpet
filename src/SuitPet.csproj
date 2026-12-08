@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <AssemblyName>SuitPet</AssemblyName>
+    <RootNamespace>SuitPet</RootNamespace>
+    <Version>1.1.0</Version>
+    <Product>孙笑川桌宠</Product>
+    <AssemblyTitle>孙笑川桌宠</AssemblyTitle>
+    <Description>孙笑川桌宠：满屏乱走、会说台词</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>assets\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="assets\*.png" />
+    <EmbeddedResource Include="voices\*.mp3" />
+    <EmbeddedResource Include="voices\index.json" />
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+</Project>

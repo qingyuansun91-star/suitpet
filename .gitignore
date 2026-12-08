@@ -1,0 +1,26 @@
+# 构建 / 运行时产物
+bin/
+obj/
+publish/
+*.user
+
+# 单文件 exe（用 Releases 分发，不进仓库）
+*.exe
+!build/*.exe
+
+# 本地状态：绝不提交
+pet.json
+voice.log
+pet-debug.log
+
+# 用户自己放的音频不提交（src/voices 是内置素材，要提交，不受此规则影响）
+voices/*.mp3
+voices/*.wav
+voices/*.m4a
+voices/*.aac
+voices/*.ogg
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store

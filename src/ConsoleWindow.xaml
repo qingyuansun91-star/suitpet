@@ -1,0 +1,304 @@
+<Window x:Class="SuitPet.ConsoleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="孙笑川桌宠 · 控制台"
+        Width="660"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        Topmost="True"
+        FontFamily="Microsoft YaHei UI"
+        FontSize="13">
+
+    <Window.Resources>
+        <ImageBrush x:Key="PaperBrush" ImageSource="pack://application:,,,/assets/paper.png" Stretch="UniformToFill" />
+        <SolidColorBrush x:Key="Ink" Color="#2B2622" />
+        <SolidColorBrush x:Key="InkSoft" Color="#6B5F52" />
+        <SolidColorBrush x:Key="InkRed" Color="#B4261F" />
+        <SolidColorBrush x:Key="PaperLight" Color="#FBF3E2" />
+
+        <!-- 公文里的 ▼ 形滑钮 -->
+        <Style x:Key="InkSlider" TargetType="Slider">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Height="22">
+                            <Border Height="1.5" Background="{StaticResource Ink}" VerticalAlignment="Center" Margin="2,0" />
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Opacity="0" Focusable="False" Command="Slider.DecreaseLarge" />
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Opacity="0" Focusable="False" Command="Slider.IncreaseLarge" />
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="14" Height="13" Cursor="Hand">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Path Fill="{StaticResource Ink}" Data="M0,0 L14,0 L7,13 Z" Stretch="Fill" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 公章式按钮 -->
+        <Style x:Key="InkButton" TargetType="Button">
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1FB4261F" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#3DB4261F" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#FFF6E6" />
+            <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="#B4261F"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#98201A" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#781813" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#8C6B62" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="FieldValue" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource InkRed}" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="FontFamily" Value="Consolas" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource PaperLight}" />
+            <Setter Property="Foreground" Value="{StaticResource Ink}" />
+            <Setter Property="BorderBrush" Value="{StaticResource Ink}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="FontFamily" Value="Microsoft YaHei UI" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="FontSize" Value="13" />
+        </Style>
+    </Window.Resources>
+
+    <!-- 纸面 + 红章 -->
+    <Border BorderBrush="#2B2622" BorderThickness="3" Background="{StaticResource PaperBrush}">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="6" Opacity="0.45" Color="Black" />
+        </Border.Effect>
+
+        <Grid>
+            <!-- 右上角红章 -->
+            <Image Source="pack://application:,,,/assets/stamp.png"
+                   Width="126" Height="143" Stretch="Uniform"
+                   HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                   Margin="0,0,-16,-18" Opacity="0.8">
+                <Image.RenderTransform>
+                    <RotateTransform Angle="-12" CenterX="63" CenterY="71" />
+                </Image.RenderTransform>
+            </Image>
+
+            <StackPanel Margin="26,18,26,22">
+
+                <!-- 自绘标题栏 -->
+                <Grid x:Name="TitleBar" Background="Transparent" Margin="0,0,96,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border BorderBrush="{StaticResource Ink}" BorderThickness="2" Width="58" Height="70"
+                                Margin="0,0,12,0" Background="#EFE3CB">
+                            <Image Source="pack://application:,,,/assets/portrait.png" Stretch="UniformToFill" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="孙笑川桌宠" FontFamily="SimSun" FontSize="22" FontWeight="Bold"
+                                           Foreground="{StaticResource Ink}" />
+                                <TextBlock Text="宁静，祥和，令人向往" FontFamily="Microsoft YaHei UI" FontSize="11.5"
+                                           Foreground="{StaticResource InkSoft}" VerticalAlignment="Bottom"
+                                           Margin="10,0,0,5" />
+                            </StackPanel>
+                            <TextBlock Text="· 控 制 台 · 第 001 号" FontFamily="SimSun" FontSize="12"
+                                       Foreground="{StaticResource InkSoft}" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                    <Button x:Name="CloseBtn" Grid.Column="1" Content="✕" Width="30" Height="28"
+                            Style="{StaticResource InkButton}" Padding="0" FontSize="14"
+                            ToolTip="关闭控制台（桌宠继续跑）" />
+                </Grid>
+
+                <Border BorderBrush="{StaticResource Ink}" BorderThickness="0,0,0,1.5" Margin="0,0,0,2" />
+                <Border BorderBrush="{StaticResource Ink}" BorderThickness="0,0,0,0.5" Margin="0,0,0,14" />
+
+                <!-- 01 数量 -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="118" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="56" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="01  数　量" Style="{StaticResource FieldLabel}" />
+                    <Slider x:Name="CountSlider" Grid.Column="1" Style="{StaticResource InkSlider}"
+                            Minimum="1" Maximum="12" TickFrequency="1" IsSnapToTickEnabled="True" />
+                    <TextBlock x:Name="CountText" Grid.Column="2" Style="{StaticResource FieldValue}" />
+                </Grid>
+
+                <!-- 02 台词 -->
+                <TextBlock Text="02  台　词（一行一句）" Style="{StaticResource FieldLabel}" Margin="0,0,0,6" />
+                <TextBox x:Name="LinesBox" Height="150" AcceptsReturn="True" TextWrapping="NoWrap"
+                         VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"
+                         FontFamily="Microsoft YaHei UI" Margin="0,0,0,14" />
+
+                <!-- 03 / 04 / 05 / 06 -->
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="118" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="56" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="03  说完停多久" Style="{StaticResource FieldLabel}" />
+                    <Slider x:Name="DelaySlider" Grid.Column="1" Style="{StaticResource InkSlider}"
+                            Minimum="1" Maximum="120" TickFrequency="1" IsSnapToTickEnabled="True" />
+                    <TextBlock x:Name="DelayText" Grid.Column="2" Style="{StaticResource FieldValue}" />
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="118" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="56" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="04  每句显示" Style="{StaticResource FieldLabel}" />
+                    <Slider x:Name="HoldSlider" Grid.Column="1" Style="{StaticResource InkSlider}"
+                            Minimum="1" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True" />
+                    <TextBlock x:Name="HoldText" Grid.Column="2" Style="{StaticResource FieldValue}" />
+                </Grid>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="118" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="56" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="05  走动速度" Style="{StaticResource FieldLabel}" />
+                    <Slider x:Name="SpeedSlider" Grid.Column="1" Style="{StaticResource InkSlider}"
+                            Minimum="10" Maximum="300" TickFrequency="5" IsSnapToTickEnabled="True" />
+                    <TextBlock x:Name="SpeedText" Grid.Column="2" Style="{StaticResource FieldValue}" />
+                </Grid>
+
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="118" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="56" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="06  身子大小" Style="{StaticResource FieldLabel}" />
+                    <Slider x:Name="ScaleSlider" Grid.Column="1" Style="{StaticResource InkSlider}"
+                            Minimum="0.2" Maximum="1.2" TickFrequency="0.05" IsSnapToTickEnabled="True" />
+                    <TextBlock x:Name="ScaleText" Grid.Column="2" Style="{StaticResource FieldValue}" />
+                </Grid>
+
+                <!-- 07 语音 -->
+                <TextBlock Text="07  语　音" Style="{StaticResource FieldLabel}" Margin="0,0,0,6" />
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="96" />
+                        <ColumnDefinition Width="64" />
+                    </Grid.ColumnDefinitions>
+                    <ComboBox x:Name="VoiceBox" Grid.Column="0" VerticalContentAlignment="Center" />
+                    <Button x:Name="PlayVoiceBtn" Grid.Column="1" Content="播放这句" Margin="8,0,0,0"
+                            Style="{StaticResource InkButton}" />
+                    <Button x:Name="ReloadVoiceBtn" Grid.Column="2" Content="刷新" Margin="8,0,0,0"
+                            Style="{StaticResource InkButton}" />
+                </Grid>
+
+                <!-- 底部动作 -->
+                <Border BorderBrush="{StaticResource Ink}" BorderThickness="0,1,0,0" Margin="0,0,0,12" />
+                <Button x:Name="PorridgeBtn" Content="召 唤 100℃ 小 米 粥" Height="44" Margin="0,0,0,10"
+                        Style="{StaticResource PrimaryButton}" FontSize="15" FontFamily="SimSun" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="SaveBtn" Content="保存并应用" Style="{StaticResource PrimaryButton}" Width="112" Margin="0,0,10,0" />
+                        <Button x:Name="ExitPanelBtn" Content="收起" Style="{StaticResource InkButton}" Width="72" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <TextBlock x:Name="StatusText" Foreground="{StaticResource InkRed}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <Button x:Name="QuitBtn" Content="关闭并退出程序" Style="{StaticResource InkButton}" Width="140" />
+                    </StackPanel>
+                </Grid>
+
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
