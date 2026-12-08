@@ -290,7 +290,8 @@
                     </Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal">
                         <Button x:Name="SaveBtn" Content="保存并应用" Style="{StaticResource PrimaryButton}" Width="112" Margin="0,0,10,0" />
-                        <Button x:Name="ExitPanelBtn" Content="收起" Style="{StaticResource InkButton}" Width="72" />
+                        <Button x:Name="ExitPanelBtn" Content="收起" Style="{StaticResource InkButton}" Width="72" Margin="0,0,10,0" />
+                        <Button x:Name="ShortcutBtn" Content="建桌面图标" Style="{StaticResource InkButton}" Width="112" />
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal">
                         <TextBlock x:Name="StatusText" Foreground="{StaticResource InkRed}" VerticalAlignment="Center" Margin="0,0,12,0" />
