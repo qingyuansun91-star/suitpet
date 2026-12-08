@@ -24,6 +24,9 @@ public sealed class PetConfig
     public bool StartFacingRight { get; set; }
     /// <summary>语音片段所在目录；为空则用程序目录下的 voices。</summary>
     public string? VoicesDir { get; set; }
+
+    /// <summary>是否已经自动建过桌面快捷方式（只建一次，避免删了又被塞回来）。</summary>
+    public bool ShortcutCreated { get; set; }
 }
 
 public sealed class ScriptEntry
