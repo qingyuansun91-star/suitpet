@@ -30,7 +30,7 @@ Single-file exe, no installer, no network access, no registry writes, no admin r
 **Or let your AI agent do it** — paste this into your assistant:
 
 ```
-Install a Windows desktop pet from github: <your-user>/suitpet
+Install a Windows desktop pet from github: qingyuansun91-star/suitpet
 1. Download the latest SuitPet.exe from its Releases page
 2. Put it in %LOCALAPPDATA%\Programs\SuitPet\
 3. Create a desktop shortcut named "孙笑川桌宠" using the exe's own icon
