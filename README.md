@@ -34,7 +34,7 @@
 把下面这段直接发给你常用的 AI 助手：
 
 ```
-帮我装一个 Windows 桌面宠物：github 上的 <你的用户名>/suitpet
+帮我装一个 Windows 桌面宠物：github 上的 qingyuansun91-star/suitpet
 1. 去它的 Releases 页下载最新的 SuitPet.exe
 2. 放到 %LOCALAPPDATA%\Programs\SuitPet\ 目录下
 3. 在桌面创建一个快捷方式，名字叫「孙笑川桌宠」，图标用 exe 自带的
