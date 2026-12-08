@@ -82,6 +82,14 @@ public partial class App : Application
         StartWatcher();
 
         _cfg = ConfigStore.Load();
+
+        // 首次运行：自动在桌面建一个带图标的快捷方式（只建一次，用户删了不会再塞回来）
+        if (!_cfg.ShortcutCreated && Shortcuts.Ensure(force: false))
+        {
+            _cfg.ShortcutCreated = true;
+            ConfigStore.Save(_cfg);
+        }
+
         VoiceLibrary.Refresh(_cfg.VoicesDir);
         VoicePlayer.Preload(VoiceLibrary.Items);
         ApplyConfig();
