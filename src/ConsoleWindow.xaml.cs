@@ -49,6 +49,17 @@ public partial class ConsoleWindow : Window
         SaveBtn.Click += (_, __) => Save();
         CloseBtn.Click += (_, __) => Close();
         if (ExitPanelBtn != null) ExitPanelBtn.Click += (_, __) => Close();
+        if (ShortcutBtn != null)
+        {
+            ShortcutBtn.Click += (_, __) =>
+            {
+                bool ok = Shortcuts.Ensure(force: true);
+                StatusText.Text = ok ? "桌面图标已创建" : "创建失败";
+                var t = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+                t.Tick += (_, __) => { t.Stop(); StatusText.Text = ""; };
+                t.Start();
+            };
+        }
         QuitBtn.Click += (_, __) => Application.Current.Shutdown();
 
         // 自绘标题栏：按住拖窗口
