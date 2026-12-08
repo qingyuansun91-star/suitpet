@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <AssemblyName>SuitPet</AssemblyName>
     <RootNamespace>SuitPet</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>孙笑川桌宠</Product>
     <AssemblyTitle>孙笑川桌宠</AssemblyTitle>
     <Description>孙笑川桌宠：满屏乱走、会说台词</Description>
